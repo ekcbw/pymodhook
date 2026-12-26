@@ -126,8 +126,10 @@ def reload(module):
 
     data = _hook_data.get(module_name,{})
     alias_name = data.get("alias_name")
+    if not alias_name: # 未配置alias_name时使用模块名的最后一部分
+        alias_name = module_name.split(".")[-1]
     varname = _chain.new_var(f"{alias_name}_reload")
-    statement = f"{varname} = __import__('importlib').reload({pre_varname}"
+    statement = f"{varname} = __import__('importlib').reload({pre_varname})"
     if _deep_hook[module_name]:
         _deep_hook_module(result, varname, statement, [pre_varname])
     else:
