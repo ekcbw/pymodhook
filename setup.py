@@ -9,33 +9,17 @@ sys.path.extend(site.getsitepackages()+[site.getusersitepackages()])
 import pymodhook
 
 if "sdist" in sys.argv[1:]:
-    if not os.path.isfile("README.rst") or \
-       (os.stat("README.md").st_mtime > os.stat("README.rst").st_mtime):
-        if shutil.which("pandoc"):
-            cmd="pandoc -t rst -o README.rst README.md"
-            print("Running pandoc:",cmd,"...")
-            result=subprocess.run(shlex.split(cmd))
-            print("Return code:",result.returncode)
-        else:
-            print("Pandoc command for generating README.rst is required",
-                  file=sys.stderr)
-            sys.exit(1)
-    long_desc=open("README.rst",encoding="utf-8").read()
+    long_desc=open("README.md",encoding="utf-8").read()
 else:
     long_desc=""
 
 desc=pymodhook.__doc__.replace('\n','')
 
-try:
-    with open("README.rst",encoding="utf-8") as f:
-        long_desc=f.read()
-except OSError:
-    long_desc=None
-
 setup(
     name='pymodhook',
     version=pymodhook.__version__,
     description=desc,
+    long_description_content_type="text/markdown",
     long_description=long_desc,
     author="ekcbw",
     author_email="u81430728@163.com",

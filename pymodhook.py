@@ -14,7 +14,7 @@ except ImportError:
     ObjChain = ProxiedObj = type("",(),{})
     if "setup.py" not in sys.argv[0].lower():raise
 
-__version__ = "1.0.5"
+__version__ = "1.0.6"
 __all__ = ["hook_module","hook_modules","unhook_module",
            "dump_scope","enable_hook","disable_hook","init_hook",
            "get_code","get_optimized_code","get_scope_dump",
@@ -126,7 +126,7 @@ def reload(module):
 
     data = _hook_data.get(module_name,{})
     alias_name = data.get("alias_name")
-    if not alias_name: # 未配置alias_name时使用模块名的最后一部分
+    if not alias_name: # 未配置时使用模块名的最后一部分
         alias_name = module_name.split(".")[-1]
     varname = _chain.new_var(f"{alias_name}_reload")
     statement = f"{varname} = __import__('importlib').reload({pre_varname})"
